@@ -12,6 +12,7 @@ follows [Semantic Versioning](https://semver.org/).
 - Docker setup and CI run MySQL 8.4 LTS.
 - Docker setup runs Redis 8.
 - Docker publishes the MySQL and Redis ports to localhost only.
+- Docker nginx keeps serving the app after the `app` container is recreated.
 - New installs default to the self-hosted AI checker.
 
 ## [1.5.3] — 2026-12-04
