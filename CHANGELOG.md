@@ -16,6 +16,7 @@ follows [Semantic Versioning](https://semver.org/).
 - New installs default to the self-hosted AI checker.
 - Admin pages load jQuery 3.8.0.
 - AI detector service runs on Python 3.13.
+- The 2FA setup page draws its QR code on the server instead of loading a QR script from a CDN.
 
 ## [1.5.3] — 2026-12-04
 

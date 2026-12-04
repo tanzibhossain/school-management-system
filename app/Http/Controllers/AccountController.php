@@ -126,7 +126,7 @@ class AccountController extends Controller
         return view("{$portal}.account.two-factor-setup", [
             'portalPrefix' => $portal,
             'secret' => $secret,
-            'qrUrl' => $this->account->qrCodeUrl($request->user(), $secret),
+            'qrSvg' => $this->account->qrCodeSvg($request->user(), $secret),
         ]);
     }
 

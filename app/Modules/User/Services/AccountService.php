@@ -5,6 +5,10 @@ namespace App\Modules\User\Services;
 use App\Mail\AccountEmailChangeMail;
 use App\Mail\AccountEmailChangeNoticeMail;
 use App\Models\User;
+use BaconQrCode\Renderer\Image\SvgImageBackEnd;
+use BaconQrCode\Renderer\ImageRenderer;
+use BaconQrCode\Renderer\RendererStyle\RendererStyle;
+use BaconQrCode\Writer;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
@@ -129,6 +133,20 @@ class AccountService
             $user->email,
             $secret,
         );
+    }
+
+    /**
+     * The authenticator-app QR code as inline SVG, drawn on the server so the
+     * setup page needs no QR script. Contains only shapes — the secret itself
+     * never appears as text in the markup.
+     */
+    public function qrCodeSvg(User $user, string $secret): string
+    {
+        $writer = new Writer(new ImageRenderer(new RendererStyle(200), new SvgImageBackEnd));
+        $svg = $writer->writeString($this->qrCodeUrl($user, $secret));
+
+        // Drop the XML declaration so the markup can sit inside the HTML page.
+        return trim((string) preg_replace('/^<\?xml[^>]*\?>/', '', $svg));
     }
 
     public function verifyCode(string $secret, string $code): bool

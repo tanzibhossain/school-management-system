@@ -1,10 +1,10 @@
-{{-- Shared 2FA setup form. Expects: $portalPrefix, $secret, $qrUrl --}}
+{{-- Shared 2FA setup form. Expects: $portalPrefix, $secret, $qrSvg (server-rendered SVG) --}}
 <div class="row g-4">
   <div class="col-lg-6">
     <div class="card">
       <div class="card-header">{{ __('1. Scan this with your authenticator app') }}</div>
       <div class="card-body text-center">
-        <div id="twoFactorQr" class="d-inline-block p-2 bg-white border rounded mb-3"></div>
+        <div class="d-inline-block p-2 bg-white border rounded mb-3" style="width:216px;line-height:0" role="img" aria-label="{{ __('QR code for your authenticator app') }}">{!! $qrSvg !!}</div>
         <p class="text-muted small mb-1">{{ __("Can't scan? Enter this code manually:") }}</p>
         <code class="d-inline-block bg-light border rounded px-2 py-1">{{ chunk_split($secret, 4, ' ') }}</code>
       </div>
@@ -30,14 +30,3 @@
     </div>
   </div>
 </div>
-
-@push('scripts')
-<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
-<script>
-  new QRCode(document.getElementById('twoFactorQr'), {
-    text: @json($qrUrl),
-    width: 200,
-    height: 200,
-  });
-</script>
-@endpush
