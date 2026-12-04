@@ -12,7 +12,9 @@ services:
             MYSQL_USER: school_user
             MYSQL_PASSWORD: school_pass
         ports:
-            - "3306:3306" # connect from TablePlus / DBeaver on Windows
+            # Host-only: TablePlus / DBeaver on this machine can connect, other
+            # machines on the network can't. The app reaches it as db:3306.
+            - "127.0.0.1:3306:3306"
         volumes:
             - db_data:/var/lib/mysql
         # A fresh db_data volume takes ~30-60s to initialize, and MySQL only
@@ -28,11 +30,15 @@ services:
             start_period: 30s
 
     redis:
-        image: redis:7-alpine
+        # Redis 8 (open source again under AGPLv3). Reads the data a Redis 7
+        # container left in redis_data, so upgrading keeps sessions and queues.
+        image: redis:8-alpine
         container_name: school_redis
         restart: unless-stopped
         ports:
-            - "6379:6379"
+            # Host-only, like MySQL: Redis has no password here, so it must not
+            # be reachable from other machines. The app reaches it as redis:6379.
+            - "127.0.0.1:6379:6379"
         volumes:
             - redis_data:/data
 

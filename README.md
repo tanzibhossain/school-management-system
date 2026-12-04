@@ -11,7 +11,7 @@
 [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](#-contributing)
 ![GitHub Repo stars](https://img.shields.io/github/stars/tanzibhossain/school-management-system?style=social)
 
-A **single-school, self-hosted** school management platform built with **Laravel 13**, **PHP 8.3+** (the Docker image runs 8.5), **MySQL 8**, and **Redis 7**. Designed for a school to manage academics, students, staff, finances, and communications — all from a modern server-rendered **Laravel Blade + Bootstrap 5** admin interface.
+A **single-school, self-hosted** school management platform built with **Laravel 13**, **PHP 8.3+** (the Docker image runs 8.5), **MySQL 8.4**, and **Redis 8**. Designed for a school to manage academics, students, staff, finances, and communications — all from a modern server-rendered **Laravel Blade + Bootstrap 5** admin interface.
 
 Every deployment serves exactly one school — no multi-tenant SaaS layer, no separate frontend to stand up. Clone it, point it at your own database, and it's yours to run and modify.
 
@@ -188,9 +188,10 @@ docker compose exec app php artisan migrate --seed
 
 ### Upgrading a Docker install from 1.5.x
 
-1.6.0 changes two things in the Docker setup: MySQL moves from 8.0 (end of life since April 2026) to
-8.4 LTS, and the MinIO container is gone (MinIO's free edition is maintenance-only and no longer ships
-images), so uploads now live in the `uploads` volume. Do these steps in order.
+1.6.0 changes the Docker setup: MySQL moves from 8.0 (end of life since April 2026) to 8.4 LTS, Redis
+from 7 to 8, and the MinIO container is gone (MinIO's free edition is maintenance-only and no longer ships
+images), so uploads now live in the `uploads` volume. MySQL and Redis are also only reachable from the
+machine Docker runs on. Redis keeps its data by itself; for the rest, do these steps in order.
 
 **1. Before pulling the new version** (the old `docker-compose.yml` is still in place), back up the
 database and copy your uploads out of MinIO:

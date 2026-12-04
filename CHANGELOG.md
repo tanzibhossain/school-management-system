@@ -10,6 +10,8 @@ follows [Semantic Versioning](https://semver.org/).
 - Docker setup no longer runs MinIO; uploads are kept in a private `uploads` volume. Docker installs upgrading from 1.5.x: follow the README's "Upgrading a Docker install from 1.5.x" steps.
 - Horizon and scheduler containers run as `www-data`.
 - Docker setup and CI run MySQL 8.4 LTS.
+- Docker setup runs Redis 8.
+- Docker publishes the MySQL and Redis ports to localhost only.
 - New installs default to the self-hosted AI checker.
 
 ## [1.5.3] — 2026-12-04
