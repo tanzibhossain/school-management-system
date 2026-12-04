@@ -6,6 +6,11 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Changed
+- Docker setup no longer runs MinIO; uploads are kept in a private `uploads` volume. Docker installs upgrading from 1.5.x: copy existing files out of MinIO first (README, "Upgrading a Docker install from 1.5.x").
+- Horizon and scheduler containers run as `www-data`.
+- New installs default to the self-hosted AI checker.
+
 ## [1.5.3] — 2026-12-04
 
 ### Changed

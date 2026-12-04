@@ -1,10 +1,10 @@
 # Deploying to Shared cPanel Hosting
 
-The dev stack (`docker compose`) runs Laravel Horizon on Redis, file storage on
-MinIO, and Docker service hostnames (`db`, `redis`) for everything. None of
-that exists on typical shared cPanel hosting — no root/Docker, no persistent
-background processes, no Redis, no object storage service. This app runs
-there anyway, without code changes beyond what already ships:
+The dev stack (`docker compose`) runs Laravel Horizon on Redis and Docker
+service hostnames (`db`, `redis`) for everything. None of that exists on
+typical shared cPanel hosting — no root/Docker, no persistent background
+processes, no Redis. This app runs there anyway, without code changes beyond
+what already ships:
 
 - Every `Cache::tags()` call goes through `App\Support\CacheTags`, which
   emulates tagging with plain versioned keys on **any** cache driver — native
@@ -110,8 +110,9 @@ web-accessible.
 Copy `.env.cpanel.example` (not `.env.example`, which targets the Docker
 stack) to `.env` in the app root, and fill in the placeholders: `APP_URL`,
 the `DB_*` block from your cPanel MySQL database, and the `MAIL_*` block.
-Leave the commented-out `AWS_*` block alone unless you're deliberately
-pointing at S3-compatible object storage — see the comment in that file.
+Uploads go to private local storage by default. Only add the `AWS_*` values
+(see `.env.example`) if you're deliberately pointing at S3-compatible object
+storage.
 
 Then generate the app key:
 

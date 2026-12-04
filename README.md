@@ -108,7 +108,7 @@ school-management-system/
 │   ├── seeders/                  # Module seeders (roles, permissions, grading, menus, languages)
 │   └── migrations/               # Shared migrations
 ├── tests/Feature/                 # 206+ feature tests (mirrors modules)
-└── docker-compose.yml             # Full stack: app, nginx, db, redis, minio, horizon, scheduler
+└── docker-compose.yml             # Full stack: app, nginx, db, redis, horizon, scheduler
 ```
 
 **Key Patterns:**
@@ -145,10 +145,11 @@ docker compose up -d --build
 docker compose ps
 ```
 
-Expected services: `app`, `nginx`, `db` (MySQL 8), `redis`, `minio`, `horizon`, `scheduler`. You'll also see
-`minio-init` — a one-shot container that creates MinIO's `school-files` bucket on first boot, then exits
-(`docker compose ps` showing it as `Exited (0)` is expected, not a failure — MinIO starts with no buckets and
-nothing else creates one, so every file upload in the app would fail without this step).
+Expected services: `app`, `nginx`, `db` (MySQL 8), `redis`, `horizon`, `scheduler`.
+
+Uploaded files (photos, documents, certificates, attachments) are kept in the private `uploads` Docker volume
+and only ever served through the app, so they survive re-cloning the project folder. To use S3-compatible
+object storage instead (AWS S3, Cloudflare R2, Backblaze B2, ...), fill in the `AWS_*` values in `.env`.
 
 > **Optional:** there's also an `ai-detector` service (a free, self-hosted alternative to the paid
 > Anthropic-based LMS AI checker) — it's profile-gated and does **not** start with the command above. See
@@ -174,23 +175,46 @@ docker compose exec app php artisan migrate --seed
 | **Staff & Teachers Portal** | http://localhost:8080/staff/login | `teacher@school.edu.bd` / `Teacher@1234` |
 | **Student & Guardian Portal** | http://localhost:8080/login | `student@school.edu.bd` / `Student@1234` · Guardian: `parent@school.edu.bd` / `Parent@1234` |
 | **API Health Check** | http://localhost:8080/api/v2/health | — |
-| **MinIO Console** | http://localhost:9001 | `minioadmin` / `minioadmin` |
 | **Horizon** | http://localhost:8080/horizon | Admin only |
 | **MySQL** | localhost:3306 | `school_user` / `school_pass` (from `.env`) |
 
 > **Port Note:** Uses **8080** (not 8000) — Windows Hyper-V reserves 7980–8079.
 
 > ⚠️ **Before going anywhere near production:** every credential above (all seeded
-> passwords, `minioadmin`/`minioadmin`, `school_user`/`school_pass`) is a well-known
-> default meant for local development only. Change every one of them — admin/staff/
-> student/guardian passwords, MinIO root credentials, MySQL credentials, `APP_KEY`,
+> passwords, `school_user`/`school_pass`) is a well-known default meant for local
+> development only. Change every one of them — admin/staff/student/guardian
+> passwords, MySQL credentials, `APP_KEY`,
 > and gateway/API secrets in `.env` — before exposing a deployment to the internet.
+
+### Upgrading a Docker install from 1.5.x (MinIO)
+
+Versions before 1.6.0 ran a MinIO container for uploads. It's gone (MinIO's free edition is
+maintenance-only and no longer ships images); uploads now live in the `uploads` volume. To keep your
+existing files, copy them out of MinIO **before** pulling the new version, while the old
+`docker-compose.yml` is still in place:
+
+```bash
+docker compose run --rm -v "${PWD}/minio-export:/out" --entrypoint sh minio-init \
+  -c "mc alias set src http://minio:9000 minioadmin minioadmin && mc mirror src/school-files /out"
+```
+
+(Use your own MinIO credentials and bucket name if you changed them from the defaults.) Then update, clear the
+`AWS_*` values in `.env` (at least `AWS_ENDPOINT`), and load the files into the new volume:
+
+```bash
+git pull
+docker compose up -d --build --remove-orphans
+docker compose cp minio-export/. app:/var/www/storage/app/private/files
+docker compose exec app chown -R www-data:www-data storage/app/private/files
+```
+
+Once the files open in the app, the old `minio_data` volume and the `minio-export` folder can be deleted.
 
 ---
 
 ## 📦 Deploying to Shared cPanel Hosting or a VPS
 
-No Docker, no Redis, no MinIO required — the app already falls back to
+No Docker or Redis required — the app already falls back to
 database-backed cache/queue/sessions and local file storage when those
 services aren't available. Full walkthrough (document root, cron-based
 scheduler/queue, `.env` template, PHP limits, troubleshooting):
@@ -286,7 +310,6 @@ make the modified source available to that service's users.
 - [Bootstrap 5](https://getbootstrap.com) — Admin UI framework
 - [DataTables 2](https://datatables.net) — Admin tables
 - [DomPDF](https://github.com/dompdf/dompdf) — PDF generation
-- [MinIO](https://min.io) — Self-hosted S3-compatible storage
 - [Laravel Horizon](https://laravel.com/docs/horizon) — Queue monitoring
 - [Scribe](https://scribe.knuckles.wtf) — API documentation
 

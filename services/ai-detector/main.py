@@ -33,7 +33,7 @@ from transformers import AutoConfig, AutoModel, AutoTokenizer, PreTrainedModel
 MODEL_NAME = os.environ.get("AI_DETECTOR_MODEL", "desklib/ai-text-detector-v1.01")
 MAX_LEN = int(os.environ.get("AI_DETECTOR_MAX_LEN", "768"))
 # Shared secret so the service isn't callable by anything except the app
-# container — it sits on the same private Docker network as db/redis/minio
+# container — it sits on the same private Docker network as db/redis
 # (no published port in docker-compose.yml), so this is defense-in-depth,
 # not the only thing standing between it and the outside world.
 SHARED_SECRET = os.environ.get("AI_DETECTOR_SHARED_SECRET", "")

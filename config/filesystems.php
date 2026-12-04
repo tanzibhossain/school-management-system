@@ -59,14 +59,16 @@ return [
         // because Storage::fake('minio') creates a fake disk under that name
         // regardless of whether config/filesystems.php defines one.
         //
-        // On shared cPanel hosting there's no MinIO/S3 endpoint to point at,
-        // and every module still only ever calls Storage::disk('minio') —
-        // so rather than touch 26+ call sites, the 'minio' key itself falls
-        // back to a plain local disk whenever AWS_ENDPOINT isn't configured.
-        // Set AWS_ENDPOINT/AWS_BUCKET/etc. to point at a real MinIO server or
-        // any S3-compatible provider (AWS S3, DigitalOcean Spaces, Backblaze
-        // B2, Cloudflare R2, …) to use object storage instead — nothing else
-        // in the app needs to change either way.
+        // The name is historical: the Docker stack used to run a MinIO
+        // server, removed in 1.6.0 (MinIO's community edition went
+        // maintenance-only and stopped shipping images). Without
+        // AWS_ENDPOINT — the default everywhere now, Docker and cPanel alike —
+        // this disk is a private local folder (in Docker, the "uploads"
+        // volume). Set AWS_ENDPOINT/AWS_BUCKET/etc. to use any S3-compatible
+        // object storage instead (AWS S3, Cloudflare R2, Backblaze B2,
+        // DigitalOcean Spaces, a self-hosted S3 server, …) — nothing else in
+        // the app needs to change either way, which is why every call site
+        // keeps saying Storage::disk('minio').
         //
         // The fallback is PRIVATE: these are student/staff photos, documents,
         // certificates, payslips, message attachments. Nothing here is

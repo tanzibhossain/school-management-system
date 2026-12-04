@@ -88,7 +88,7 @@ Route::post('/admission', [App\Http\Controllers\Public\AdmissionController::clas
 Route::post('/contact', [ContactController::class, 'submit'])
     ->middleware('throttle:10,1')->name('contact.submit');
 
-// Streams a Website media library file from the private "minio" bucket —
+// Streams a Website media library file from private storage (the "minio" disk) —
 // see App\Http\Controllers\Public\WebsiteMediaController's docblock.
 Route::get('/media/website/{id}', [WebsiteMediaController::class, 'show'])
     ->whereNumber('id')->name('website-media.show');

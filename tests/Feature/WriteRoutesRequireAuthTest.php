@@ -31,9 +31,11 @@ class WriteRoutesRequireAuthTest extends TestCase
         'api/v2/payments/sslcommerz/ipn', 'api/v2/payments/sslcommerz/success',
         'api/v2/payments/sslcommerz/fail', 'api/v2/payments/sslcommerz/cancel',
         'portal/pay/sslcommerz/{result}',
-        // Laravel's own local-disk upload route (filesystems.local.serve):
-        // rejects anything without a valid signed URL.
-        'storage/{path}',
+        // Laravel's own local-disk upload routes (filesystems.*.serve) for the
+        // 'local' disk and the private 'minio' fallback (no AWS_ENDPOINT):
+        // both reject anything without a valid signed URL, and the app never
+        // issues signed upload URLs.
+        'storage/{path}', 'files/{path}',
     ];
 
     public function test_every_write_route_requires_authentication_unless_deliberately_public(): void

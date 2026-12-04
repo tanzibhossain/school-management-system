@@ -40,7 +40,7 @@ This is a self-hosted application — each deployment is operated by the
 school running it. Vulnerabilities in this project's own code (Laravel
 application code, migrations, Blade views, configuration defaults) are in
 scope. Misconfiguration of a specific deployment (weak `.env` secrets,
-exposed MinIO/MySQL/Redis ports, missing HTTPS in production, etc.) is a
+exposed MySQL/Redis ports, missing HTTPS in production, etc.) is a
 deployment concern, not a vulnerability in the project itself — though
 you're welcome to flag defaults you think are unsafe out of the box.
 
