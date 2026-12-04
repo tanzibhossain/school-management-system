@@ -14,6 +14,8 @@ follows [Semantic Versioning](https://semver.org/).
 - Docker publishes the MySQL and Redis ports to localhost only.
 - Docker nginx keeps serving the app after the `app` container is recreated.
 - New installs default to the self-hosted AI checker.
+- Admin pages load jQuery 3.8.0.
+- AI detector service runs on Python 3.13.
 
 ## [1.5.3] — 2026-12-04
 

@@ -16,7 +16,7 @@ Stack: Laravel 13 · PHP 8.3+ (Docker: 8.5) · MySQL 8.4 · Redis 8 · Laravel H
   `resources/views/layouts/admin.blade.php`; routes `routes/web.php` (`middleware(['auth','school'])`, prefix
   `admin`). `SetCurrentSchoolFromSession` (alias `school`) sets `app('current_school_id')` from `Auth::user()`.
 - Admin controllers stay thin and call existing Services (never `DB::table()`); admin writes reuse module
-  FormRequest `rules()`. CDN assets (Bootstrap 5.3.3, DataTables 2.1.8, jQuery 3.7.1, Tom Select) — no build step.
+  FormRequest `rules()`. CDN assets (Bootstrap 5.3.3, DataTables 2.1.8, jQuery 3.8.0, Tom Select) — no build step.
 - **Single-school mode:** no subdomain routing. The admin runs under the app host with session auth.
   Teacher/student/guardian areas and the public school site are later phases of this same Blade app.
 

@@ -2,7 +2,7 @@
 # why this exists and how it's wired into the LMS module). Separate image
 # from the main app/Dockerfile on purpose — this needs PyTorch + a ~0.4B
 # parameter model, none of which belongs anywhere near the PHP app image.
-FROM python:3.11-slim
+FROM python:3.13-slim
 
 WORKDIR /app
 
