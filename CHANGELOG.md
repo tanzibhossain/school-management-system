@@ -6,6 +6,12 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.5.3] — 2026-12-04
+
+### Changed
+- Dependency bumps: laravel/framework 13.45.0, predis/predis 3.8.0, smalot/pdfparser 2.14.0, spatie/laravel-permission 8.5.1.
+- AI detector service: transformers 5.24.1, uvicorn 0.55.0.
+
 ## [1.5.2] — 2026-11-25
 
 ### Changed
