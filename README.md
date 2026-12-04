@@ -145,7 +145,7 @@ docker compose up -d --build
 docker compose ps
 ```
 
-Expected services: `app`, `nginx`, `db` (MySQL 8), `redis`, `horizon`, `scheduler`.
+Expected services: `app`, `nginx`, `db` (MySQL 8.4), `redis`, `horizon`, `scheduler`.
 
 Uploaded files (photos, documents, certificates, attachments) are kept in the private `uploads` Docker volume
 and only ever served through the app, so they survive re-cloning the project folder. To use S3-compatible
@@ -186,29 +186,45 @@ docker compose exec app php artisan migrate --seed
 > passwords, MySQL credentials, `APP_KEY`,
 > and gateway/API secrets in `.env` — before exposing a deployment to the internet.
 
-### Upgrading a Docker install from 1.5.x (MinIO)
+### Upgrading a Docker install from 1.5.x
 
-Versions before 1.6.0 ran a MinIO container for uploads. It's gone (MinIO's free edition is
-maintenance-only and no longer ships images); uploads now live in the `uploads` volume. To keep your
-existing files, copy them out of MinIO **before** pulling the new version, while the old
-`docker-compose.yml` is still in place:
+1.6.0 changes two things in the Docker setup: MySQL moves from 8.0 (end of life since April 2026) to
+8.4 LTS, and the MinIO container is gone (MinIO's free edition is maintenance-only and no longer ships
+images), so uploads now live in the `uploads` volume. Do these steps in order.
+
+**1. Before pulling the new version** (the old `docker-compose.yml` is still in place), back up the
+database and copy your uploads out of MinIO:
 
 ```bash
+docker compose exec db mysqldump -uroot -psecret --all-databases > backup.sql
 docker compose run --rm -v "${PWD}/minio-export:/out" --entrypoint sh minio-init \
   -c "mc alias set src http://minio:9000 minioadmin minioadmin && mc mirror src/school-files /out"
 ```
 
-(Use your own MinIO credentials and bucket name if you changed them from the defaults.) Then update, clear the
-`AWS_*` values in `.env` (at least `AWS_ENDPOINT`), and load the files into the new volume:
+(Use your own MySQL/MinIO credentials and bucket name if you changed them from the defaults.)
+
+**2. Stop the database cleanly, update, and start again.** Before `up`, clear the `AWS_*` values in `.env`
+(at least `AWS_ENDPOINT`) so the app stops looking for MinIO:
 
 ```bash
+docker compose stop db
 git pull
 docker compose up -d --build --remove-orphans
+docker compose logs db --tail 30
+```
+
+MySQL upgrades its data files to 8.4 on the first start; the log shows when it's done. There's no going
+back to 8.0 except by restoring `backup.sql` into a fresh 8.0 volume.
+
+**3. Load the uploads into the new volume:**
+
+```bash
 docker compose cp minio-export/. app:/var/www/storage/app/private/files
 docker compose exec app chown -R www-data:www-data storage/app/private/files
 ```
 
-Once the files open in the app, the old `minio_data` volume and the `minio-export` folder can be deleted.
+Once everything works, `backup.sql` (keep it out of git), the `minio-export` folder and the old
+`minio_data` volume can be deleted.
 
 ---
 

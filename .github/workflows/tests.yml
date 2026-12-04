@@ -46,17 +46,19 @@ jobs:
       - name: Run test suite
         run: php artisan test
 
-  # Same suite against real MySQL 8 (what Docker and production run). SQLite
+  # Same suite against real MySQL 8.4 (what Docker runs). SQLite
   # can't catch: lockForUpdate (a no-op there), strict-mode errors on
   # over-long strings / invalid enum values, case-insensitive collation, and
   # auto-increment ids that do NOT reset when a test's transaction rolls back.
   test-mysql:
+    # Keep this name exactly: main's ruleset requires the check by name, so
+    # renaming it (even to say 8.4) would block every push to main.
     name: test (PHP 8.5, MySQL 8)
     runs-on: ubuntu-24.04
 
     services:
       mysql:
-        image: mysql:8.0
+        image: mysql:8.4
         env:
           MYSQL_ROOT_PASSWORD: secret
           MYSQL_DATABASE: testing
