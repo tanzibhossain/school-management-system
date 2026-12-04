@@ -6,17 +6,23 @@ follows [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.6.0] — 2026-12-04
+
+Docker installs upgrading from 1.5.x: follow the README's "Upgrading a Docker install from 1.5.x" steps before pulling.
+
 ### Changed
-- Docker setup no longer runs MinIO; uploads are kept in a private `uploads` volume. Docker installs upgrading from 1.5.x: follow the README's "Upgrading a Docker install from 1.5.x" steps.
-- Horizon and scheduler containers run as `www-data`.
+- Docker setup no longer runs MinIO; uploads are kept in a private `uploads` volume.
 - Docker setup and CI run MySQL 8.4 LTS.
 - Docker setup runs Redis 8.
 - Docker publishes the MySQL and Redis ports to localhost only.
-- Docker nginx keeps serving the app after the `app` container is recreated.
+- Horizon and scheduler containers run as `www-data`.
 - New installs default to the self-hosted AI checker.
 - Admin pages load jQuery 3.8.0.
 - AI detector service runs on Python 3.13.
 - The 2FA setup page draws its QR code on the server instead of loading a QR script from a CDN.
+
+### Fixed
+- Docker nginx keeps serving the app after the `app` container is recreated.
 
 ## [1.5.3] — 2026-12-04
 
