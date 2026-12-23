@@ -5368,16 +5368,16 @@
         },
         {
             "name": "symfony/console",
-            "version": "v7.4.26",
+            "version": "v7.4.27",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/console.git",
-                "reference": "5dc42b72c650e55d8f764be7883e45e94f82c6e9"
+                "reference": "a5f72697a935ddf0a5ed58ce61f457a8a5c796e6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/console/zipball/5dc42b72c650e55d8f764be7883e45e94f82c6e9",
-                "reference": "5dc42b72c650e55d8f764be7883e45e94f82c6e9",
+                "url": "https://api.github.com/repos/symfony/console/zipball/a5f72697a935ddf0a5ed58ce61f457a8a5c796e6",
+                "reference": "a5f72697a935ddf0a5ed58ce61f457a8a5c796e6",
                 "shasum": ""
             },
             "require": {
@@ -5442,7 +5442,7 @@
                 "terminal"
             ],
             "support": {
-                "source": "https://github.com/symfony/console/tree/v7.4.26"
+                "source": "https://github.com/symfony/console/tree/v7.4.27"
             },
             "funding": [
                 {
@@ -5462,7 +5462,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-10T10:27:32+00:00"
+            "time": "2026-12-15T12:39:00+00:00"
         },
         {
             "name": "symfony/css-selector",
@@ -7675,16 +7675,16 @@
         },
         {
             "name": "symfony/string",
-            "version": "v7.4.26",
+            "version": "v7.4.27",
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/string.git",
-                "reference": "49f85cd69891fc6a9ec93d05370648cf508fed52"
+                "reference": "d39baf11e1cac9723195f1392a80a6ca19faf82e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/string/zipball/49f85cd69891fc6a9ec93d05370648cf508fed52",
-                "reference": "49f85cd69891fc6a9ec93d05370648cf508fed52",
+                "url": "https://api.github.com/repos/symfony/string/zipball/d39baf11e1cac9723195f1392a80a6ca19faf82e",
+                "reference": "d39baf11e1cac9723195f1392a80a6ca19faf82e",
                 "shasum": ""
             },
             "require": {
@@ -7742,7 +7742,7 @@
                 "utf8"
             ],
             "support": {
-                "source": "https://github.com/symfony/string/tree/v7.4.26"
+                "source": "https://github.com/symfony/string/tree/v7.4.27"
             },
             "funding": [
                 {
@@ -7762,7 +7762,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-12-09T10:56:27+00:00"
+            "time": "2026-12-15T14:11:19+00:00"
         },
         {
             "name": "symfony/translation",
@@ -8688,16 +8688,16 @@
         },
         {
             "name": "filp/whoops",
-            "version": "2.19.3",
+            "version": "2.19.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/filp/whoops.git",
-                "reference": "d5480d53f10069dc4620a39f87e38e8945d47322"
+                "reference": "02574d08703aa9999b33dd91e847804fd149167a"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/filp/whoops/zipball/d5480d53f10069dc4620a39f87e38e8945d47322",
-                "reference": "d5480d53f10069dc4620a39f87e38e8945d47322",
+                "url": "https://api.github.com/repos/filp/whoops/zipball/02574d08703aa9999b33dd91e847804fd149167a",
+                "reference": "02574d08703aa9999b33dd91e847804fd149167a",
                 "shasum": ""
             },
             "require": {
@@ -8747,7 +8747,7 @@
             ],
             "support": {
                 "issues": "https://github.com/filp/whoops/issues",
-                "source": "https://github.com/filp/whoops/tree/2.19.3"
+                "source": "https://github.com/filp/whoops/tree/2.19.5"
             },
             "funding": [
                 {
@@ -8755,7 +8755,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-09T23:30:17+00:00"
+            "time": "2026-12-14T00:10:13+00:00"
         },
         {
             "name": "hamcrest/hamcrest-php",
@@ -9231,16 +9231,16 @@
         },
         {
             "name": "laravel/pint",
-            "version": "v1.32.3",
+            "version": "v1.33.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/laravel/pint.git",
-                "reference": "1cf8e0320bed4b3c6e51df92039a5636c3887728"
+                "reference": "56b81ee527ee7478615b53ac5c344839f8a9f131"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/laravel/pint/zipball/1cf8e0320bed4b3c6e51df92039a5636c3887728",
-                "reference": "1cf8e0320bed4b3c6e51df92039a5636c3887728",
+                "url": "https://api.github.com/repos/laravel/pint/zipball/56b81ee527ee7478615b53ac5c344839f8a9f131",
+                "reference": "56b81ee527ee7478615b53ac5c344839f8a9f131",
                 "shasum": ""
             },
             "require": {
@@ -9251,13 +9251,13 @@
                 "php": "^8.3.0"
             },
             "require-dev": {
-                "composer/semver": "^3.6.0",
-                "friendsofphp/php-cs-fixer": "^3.95.30",
-                "illuminate/view": "^13.42.0",
-                "larastan/larastan": "^3.15.0",
-                "laravel-zero/framework": "^13.0.0",
+                "composer/semver": "^3.6.2",
+                "friendsofphp/php-cs-fixer": "^3.95.33",
+                "illuminate/view": "^13.47.0",
+                "larastan/larastan": "^3.16.0",
+                "laravel-zero/framework": "^13.1.0",
                 "laravel/agent-detector": "^2.0.5",
-                "laravel/prompts": "^0.3.27",
+                "laravel/prompts": "^0.3.29",
                 "mockery/mockery": "^1.6.15",
                 "nunomaduro/termwind": "^2.4.1",
                 "pestphp/pest": "^4.7.8"
@@ -9297,7 +9297,7 @@
                 "issues": "https://github.com/laravel/pint/issues",
                 "source": "https://github.com/laravel/pint"
             },
-            "time": "2026-11-11T16:45:13+00:00"
+            "time": "2026-12-15T22:50:58+00:00"
         },
         {
             "name": "mockery/mockery",
@@ -9443,16 +9443,16 @@
         },
         {
             "name": "nunomaduro/collision",
-            "version": "v8.9.6",
+            "version": "v8.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nunomaduro/collision.git",
-                "reference": "68806f9257968f23775bee62970cb90925b79d51"
+                "reference": "53f370ed010d1f6f3efabbc7b071ad4d66815e36"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nunomaduro/collision/zipball/68806f9257968f23775bee62970cb90925b79d51",
-                "reference": "68806f9257968f23775bee62970cb90925b79d51",
+                "url": "https://api.github.com/repos/nunomaduro/collision/zipball/53f370ed010d1f6f3efabbc7b071ad4d66815e36",
+                "reference": "53f370ed010d1f6f3efabbc7b071ad4d66815e36",
                 "shasum": ""
             },
             "require": {
@@ -9535,7 +9535,7 @@
                     "type": "patreon"
                 }
             ],
-            "time": "2026-11-10T17:06:52+00:00"
+            "time": "2026-12-18T18:38:12+00:00"
         },
         {
             "name": "phar-io/manifest",
