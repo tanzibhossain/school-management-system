@@ -1,6 +1,6 @@
 fastapi==0.168.0
 uvicorn[standard]==0.58.0
 pydantic==2.14.4
-torch==2.15.0
+torch==2.16.0
 transformers==5.27.1
 safetensors==0.8.0
